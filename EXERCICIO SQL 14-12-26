@@ -1,0 +1,33 @@
+CREATE TABLE DEPARTAMENTOS (
+  deptId INTEGER NOT NULL PRIMARY KEY AUTO_INCREMENT,
+  nome varchar(100) not null,
+  descricao text not null
+);
+
+CREATE TABLE PRODUTOS (
+  ProdId INTEGER PRIMARY KEY AUTO_INCREMENT,
+  nome varchar(100) not null,
+  preco decimal(5,2),
+  quantidade INTEGER,
+  deptId INTEGER
+);
+
+CREATE TABLE CLIENTES (
+  id_cliente INTEGER PRIMARY KEY AUTO_INCREMENT,
+  nome varchar(100) NOT NULL,
+  email varchar(150) NOT NULL,
+  cidade varchar (100) NOT NULL
+);
+
+CREATE TABLE VENDAS (
+  id_vendas INTEGER PRIMARY KEY AUTO_INCREMENT,
+  id_cliente INTEGER,
+  data_venda DATE,
+  valor_total decimal(10,2)
+)
+
+INSERT INTO DEPARTAMENTOS (nome) values ('Informatica', 'Eletronicos', 'Escritorio', 'Vestuario', 'Moveis');
+
+INSERT INTO PRODUTOS (ProdId, nome) values (1,'PC e Monitor'), (2,'Mouse e Gabinete'), (3,'Papel e Caneta'),(4,"Gravata e Sapatos"),(5,"Sofá");
+
+INSERT INTO DEPARTAMENTOS (nome) SELECT nome FROM PRODUTOS;
