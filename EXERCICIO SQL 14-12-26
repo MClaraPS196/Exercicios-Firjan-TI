@@ -31,3 +31,47 @@ INSERT INTO DEPARTAMENTOS (nome) values ('Informatica', 'Eletronicos', 'Escritor
 INSERT INTO PRODUTOS (ProdId, nome) values (1,'PC e Monitor'), (2,'Mouse e Gabinete'), (3,'Papel e Caneta'),(4,"Gravata e Sapatos"),(5,"Sofá");
 
 INSERT INTO DEPARTAMENTOS (nome) SELECT nome FROM PRODUTOS;
+
+INSERT INTO PRODUTOS (ProdId, nome, quantidade) values (1,'PC e Monitor', 4), (2,'Mouse e Gabinete',15), (3,'Papel e Caneta',100),(4,"Gravata e Sapatos",20),(5,"Sofá",6);
+
+INSERT INTO PRODUTOS (preco) values (70, 60, 80,90,100)
+
+INSERT INTO PRODUTOS (valor_total) values (100,400,280, 160, 330);
+
+INSERT INTO DEPARTAMENTOS (nome) SELECT nome FROM PRODUTOS;
+
+INSERT INTO CLIENTES (id_cliente, nome, email, cidade) values (0001,"Carla","carla@gmail.com","São Pedro"), (0002,"Pedro","pedro@yahoo.com","Cabo Frio"), (0003,"João","joao@hotmail.com","Araruama"),(0004,"Maria", "maria@gmail.com","Saquarema"),(0005,"Paulo","paulo@yahoo.com","Iguaba");
+
+INSERT INTO VENDAS (valor_total) SELECT id_cliente, nome FROM CLIENTES;
+
+SELECT * FROM PRODUTOS;
+
+SELECT nome, preco FROM PRODUTOS;
+
+SELECT * FROM PRODUTOS WHERE preco >= 100;
+
+SELECT * FROM PRODUTOS WHERE quantidade < 10;
+
+SELECT * FROM CLIENTE WHERE cidade = "Saquarema";
+
+SELECT * FROM PRODUTOS ORDER BY preco ASC;
+
+SELECT * FROM PRODUTOS ORDER BY preco DESC;
+
+SELECT * FROM PRODUTOS WHERE VALOR > 50 AND QUANTIDADE >=10 LIMIT 5;
+
+UPDATE PRODUTOS
+SET preco = preco * 1.1
+WHERE PRODUTOS.nome = "PC e Monitor";
+
+UPDATE CLIENTES
+SET cidade = "Macaé"
+WHERE CLIENTE.cidade = "Cabo Frio";
+
+UPDATE PRODUTOS
+SET quantidade = 25
+WHERE PRODUTOS.quantidade = 4;
+
+DROP FROM PRODUTOS WHERE ProdId = 4;
+
+DROP FROM CLIENTES WHERE id_cliente is null;
